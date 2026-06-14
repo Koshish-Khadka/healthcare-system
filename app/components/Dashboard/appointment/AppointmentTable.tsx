@@ -1,33 +1,101 @@
 "use client";
 
+import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
   TableCaption,
+  TableCell,
   TableHead,
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-
+import { EllipsisVertical } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useState } from "react";
+import ViewAppointment from "./ViewAppointment";
 
 const AppointmentTable = () => {
- 
+  const [open, setIsOpen] = useState<boolean>(false);
+
   return (
-    <div className="mt-6">
-      <Table>
+    <div className="mt-6 overflow-x-auto">
+      <Table className="table-auto">
         <TableCaption>No appointments found.</TableCaption>
+
         <TableHeader>
           <TableRow>
-            <TableHead className="">INFO</TableHead>
-            <TableHead>DATE</TableHead>
-            <TableHead>TIME</TableHead>
+            <TableHead>INFO</TableHead>
+            <TableHead className="whitespace-nowrap">DATE</TableHead>
+            <TableHead className="whitespace-nowrap">TIME</TableHead>
             <TableHead>DOCTOR</TableHead>
-            <TableHead>STATUS</TableHead>
-            <TableHead className="text-right">ACTIONS</TableHead>
+            <TableHead className="whitespace-nowrap">STATUS</TableHead>
+            <TableHead className="text-right whitespace-nowrap">
+              ACTIONS
+            </TableHead>
           </TableRow>
         </TableHeader>
-        <TableBody></TableBody>
+
+        <TableBody>
+          <TableRow>
+            <TableCell className="font-medium">Koshish Khadka</TableCell>
+
+            <TableCell className="whitespace-nowrap">27-11-2025</TableCell>
+
+            <TableCell className="whitespace-nowrap">12:30 PM</TableCell>
+
+            <TableCell>Doctor 1</TableCell>
+
+            <TableCell className="whitespace-nowrap">
+              <Badge
+                variant="secondary"
+                className="bg-yellow-200 text-yellow-700 hover:bg-yellow-200"
+              >
+                Pending
+              </Badge>
+            </TableCell>
+
+            <TableCell>
+              <div className="flex justify-end items-center gap-3">
+                <Badge
+                  variant="outline"
+                  className="cursor-pointer bg-blue-500 text-white hover:bg-blue-600"
+                  onClick={() => setIsOpen(true)}
+                >
+                  View
+                </Badge>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      title="actions"
+                      type="button"
+                      className="rounded-md p-1 hover:bg-muted"
+                    >
+                      <EllipsisVertical className="h-4 w-4" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem>View Full Details</DropdownMenuItem>
+                      <DropdownMenuItem>Approve</DropdownMenuItem>
+                      <DropdownMenuItem>Cancel</DropdownMenuItem>
+                    </DropdownMenuGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            </TableCell>
+          </TableRow>
+        </TableBody>
       </Table>
+      {/* Appointment Dialog */}
+      <ViewAppointment open={open} setIsOpen={setIsOpen} />
     </div>
   );
 };
