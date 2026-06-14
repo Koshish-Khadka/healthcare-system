@@ -20,9 +20,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import ViewAppointment from "./ViewAppointment";
+import Link from "next/link";
 
 const AppointmentTable = () => {
   const [open, setIsOpen] = useState<boolean>(false);
+  const role = "Patient";
+
+  const isDisable = role === "Patient";
 
   return (
     <div className="mt-6 overflow-x-auto">
@@ -83,9 +87,15 @@ const AppointmentTable = () => {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent>
                     <DropdownMenuGroup>
-                      <DropdownMenuItem>View Full Details</DropdownMenuItem>
-                      <DropdownMenuItem>Approve</DropdownMenuItem>
-                      <DropdownMenuItem>Cancel</DropdownMenuItem>
+                      <Link href={"appointments/1"}>
+                        <DropdownMenuItem>View Full Details</DropdownMenuItem>
+                      </Link>
+                      <DropdownMenuItem disabled={isDisable}>
+                        Approve
+                      </DropdownMenuItem>
+                      <DropdownMenuItem disabled={isDisable}>
+                        Cancel
+                      </DropdownMenuItem>
                     </DropdownMenuGroup>
                   </DropdownMenuContent>
                 </DropdownMenu>
