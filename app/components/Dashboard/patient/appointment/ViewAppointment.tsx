@@ -8,6 +8,8 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Check, CheckCircle, Clock, X } from "lucide-react";
 interface ViewAppointmentType {
   open: boolean;
   setIsOpen: (open: boolean) => void;
@@ -15,7 +17,7 @@ interface ViewAppointmentType {
 const ViewAppointment = ({ open, setIsOpen }: ViewAppointmentType) => {
   return (
     <Dialog onOpenChange={setIsOpen} open={open}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-auto flex flex-col no-scrollbar">
+      <DialogContent className="!max-w-2xl w-full max-h-[90vh] overflow-auto flex flex-col no-scrollbar">
         <DialogHeader>
           <DialogTitle>Patient Appointment</DialogTitle>
           <DialogDescription>
@@ -104,21 +106,58 @@ const ViewAppointment = ({ open, setIsOpen }: ViewAppointmentType) => {
             </div>
           </Card>
           {/* Actions*/}
-          <Card className="mt-3 p-3 space-y-4">
+          <Card className="mt-3 p-4 space-y-4">
             <Badge variant="outline" className="bg-purple-100 text-purple-800">
               Actions
             </Badge>
 
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <p className="text-sm text-muted-foreground">Doctor Name</p>
-                <p className="font-semibold">Dr. Koshish Khadka</p>
+            {/* Status Section */}
+            <div className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-yellow-600" />
+                <span className="text-sm font-medium text-gray-700">
+                  Current Status:
+                </span>
               </div>
 
-              <div>
-                <p className="text-sm text-muted-foreground">Department</p>
-                <p className="font-semibold">Cardiology</p>
-              </div>
+              <Badge className="bg-yellow-100 text-yellow-700 px-3 py-1">
+                Pending
+              </Badge>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <Button
+                variant="outline"
+                className="flex items-center gap-2 bg-yellow-50 hover:bg-yellow-100 text-yellow-700 border-yellow-200"
+              >
+                <Clock className="w-4 h-4" />
+                Pending
+              </Button>
+
+              <Button
+                variant="outline"
+                className="flex items-center gap-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border-blue-200"
+              >
+                <Check className="w-4 h-4" />
+                Approve
+              </Button>
+
+              <Button
+                variant="outline"
+                className="flex items-center gap-2 bg-green-50 hover:bg-green-100 text-green-700 border-green-200"
+              >
+                <CheckCircle className="w-4 h-4" />
+                Complete
+              </Button>
+
+              <Button
+                variant="outline"
+                className="flex items-center gap-2 bg-red-50 hover:bg-red-100 text-red-700 border-red-200"
+              >
+                <X className="w-4 h-4" />
+                Cancel
+              </Button>
             </div>
           </Card>
         </DialogHeader>

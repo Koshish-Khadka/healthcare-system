@@ -1,5 +1,5 @@
-import AppointmentTable from "@/app/components/Dashboard/appointment/AppointmentTable";
-import { AppointmentChart } from "@/app/components/Dashboard/charts/AppointmentChart";
+import AppointmentTable from "@/app/components/Dashboard/patient/appointment/AppointmentTable";
+import { AppointmentChart } from "@/app/components/Dashboard/shared/charts/AppointmentChart";
 import DashCard from "@/app/components/Dashboard/DashCard";
 import { Button } from "@/components/ui/button";
 import { Briefcase, BriefcaseBusiness, BriefcaseMedical } from "lucide-react";

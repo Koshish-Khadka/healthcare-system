@@ -5,7 +5,7 @@ import Portals from "./components/Home/PortalsCard/Portals";
 
 export default function Home() {
   const user = "kohish";
-  const role = "patient";
+  const role = "doctor";
   if (user && role) {
     redirect(`/${role}`);
   }

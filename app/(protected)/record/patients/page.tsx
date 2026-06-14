@@ -1,7 +1,11 @@
-import React from "react";
+import PatientTable from "@/app/components/Dashboard/doctor/PatientTable";
 
 const Patients = () => {
-  return <div>Patients</div>;
+  return (
+    <div>
+      <PatientTable />
+    </div>
+  );
 };
 
 export default Patients;

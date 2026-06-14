@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Book } from "lucide-react";
-import AddAppointment from "@/app/components/Dashboard/appointment/AddAppointment";
+import AddAppointment from "@/app/components/Dashboard/patient/appointment/AddAppointment";
 import { useState } from "react";
 
 const Appointment = () => {

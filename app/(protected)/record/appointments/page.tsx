@@ -1,9 +1,7 @@
-import Appointment from "@/app/components/Dashboard/appointment/Appointment";
-import AppointmentTable from "@/app/components/Dashboard/appointment/AppointmentTable";
+import Appointment from "@/app/components/Dashboard/patient/appointment/Appointment";
+import AppointmentTable from "@/app/components/Dashboard/patient/appointment/AppointmentTable";
 
 const Appointments = () => {
-
-
   return (
     <div className="bg-white rounded-md p-4 mt-4">
       <Appointment />

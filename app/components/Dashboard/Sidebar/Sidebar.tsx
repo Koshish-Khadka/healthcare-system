@@ -28,7 +28,7 @@ const SidebarIcon = ({ icon: Icon }: { icon: LucideIcon }) => {
   return <Icon className="size-6 lg:size-5" />;
 };
 const Sidebar = () => {
-  const role = "patient";
+  const role = "doctor";
 
   const SIDEBAR_LINKS = [
     {
