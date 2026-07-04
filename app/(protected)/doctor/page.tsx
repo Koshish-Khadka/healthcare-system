@@ -74,38 +74,43 @@ const DoctorDashboard = () => {
   ];
 
   return (
-    <div className="py-4 flex flex-col rounded-xl md:flex-row gap-6">
-      {/* left side */}
-      <div className="w-full md:w-[69%]">
+    <div className="py-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {/* LEFT */}
+      <div className="lg:col-span-8 flex flex-col gap-6 min-w-0">
         <div className="bg-white rounded-xl p-4">
-          <div className="flex justify-between ">
-            <h1 className="text-xl font-bold">Hello, Koshish </h1>
-            <Button variant={"outline"}>View Profile</Button>
+          <div className="flex flex-col sm:flex-row sm:justify-between gap-3">
+            <h1 className="text-lg sm:text-xl font-bold">Hello, Koshish</h1>
+            <Button variant="outline" className="w-fit">
+              View Profile
+            </Button>
           </div>
+
           {/* Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-4">
             {cardItems.map((items) => (
               <DashCard data={items} key={items.id} />
             ))}
           </div>
         </div>
-        {/* charts */}
-        <div className="bg-white rounded-xl p-4 mt-4">
+
+        {/* Chart */}
+        <div className="bg-white rounded-xl p-4 min-w-0 overflow-hidden">
           <AppointmentChart data={data} />
         </div>
-        {/* recent appointements */}
 
-        <div className="bg-white rounded-xl p-4 mt-4">
-          <h1 className="text-md font-medium">Recent Appointments</h1>
+        {/* Table */}
+        <div className="bg-white rounded-xl p-4 overflow-x-auto">
+          <h1 className="text-md font-medium mb-2">Recent Appointments</h1>
           <AppointmentTable />
         </div>
       </div>
-      {/* right side */}
-      <div className="w-full md:w-[30%]">
+
+      {/* RIGHT */}
+      <div className="lg:col-span-4 w-full">
         <div className="p-4 bg-white rounded-xl">
           <div className="flex justify-between items-center">
             <p>Summary</p>
-            <Button variant={"outline"}> See Detail</Button>
+            <Button variant="outline">See Detail</Button>
           </div>
         </div>
       </div>

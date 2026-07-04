@@ -1,14 +1,13 @@
-import { redirect } from "next/navigation";
 import Herosection from "./components/Home/herosection/Herosection";
 import Navbar from "./components/Home/navbar/Navbar";
 import Portals from "./components/Home/PortalsCard/Portals";
 
 export default function Home() {
-  const user = "kohish";
-  const role = "doctor";
-  if (user && role) {
-    redirect(`/${role}`);
-  }
+  // const user = "kohish";
+  // const role = "doctor";
+  // if (user && role) {
+  //   redirect(`/${role}`);
+  // }
   return (
     <div>
       <Navbar />

@@ -29,10 +29,9 @@ const AppointmentTable = () => {
   const isDisable = role === "Patient";
 
   return (
-    <div className="mt-6 overflow-x-auto">
+    <div className="mt-6 w-full overflow-x-auto min-w-[700px]">
       <Table className="table-auto">
         <TableCaption>No appointments found.</TableCaption>
-
         <TableHeader>
           <TableRow>
             <TableHead>INFO</TableHead>

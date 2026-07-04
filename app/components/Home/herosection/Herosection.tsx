@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
+import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 
-const Herosection = () => {
+const Herosection = async () => {
+  const { userId } = await auth();
+
   return (
     <div className="h-screen flex flex-col items-center justify-center text-center">
       <div>
@@ -20,16 +23,24 @@ const Herosection = () => {
         </p>
       </div>
       <div className="flex flex-col md:flex-row gap-4">
-        <Link href={"/sign-up"}>
-          <Button variant={"default"} className="px-3 py-5">
-            New Patient{" "}
-          </Button>
-        </Link>
-        <Link href={"/sign-in"}>
-          <Button variant={"link"} className="px-3 py-5 border border-">
-            Login to account
-          </Button>
-        </Link>
+        {userId ? (
+          <>
+            <Button>Dashboard</Button>
+          </>
+        ) : (
+          <>
+            <Link href={"/sign-up"}>
+              <Button variant={"default"} className="px-3 py-5">
+                New Patient{" "}
+              </Button>
+            </Link>
+            <Link href={"/sign-in"}>
+              <Button variant={"outline"} className="px-3 py-5 border border-">
+                Login to account
+              </Button>
+            </Link>
+          </>
+        )}
       </div>
     </div>
   );

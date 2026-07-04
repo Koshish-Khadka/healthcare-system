@@ -35,7 +35,7 @@ const PatientTable = () => {
         </div>
       </div>
       {/* table */}
-      <div className="mt-4">
+      <div className="mt-6 w-full overflow-x-auto min-w-[700px]">
         <Table>
           <TableHeader>
             <TableRow>
