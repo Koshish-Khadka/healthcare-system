@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { UserButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
 
@@ -25,7 +26,10 @@ const Herosection = async () => {
       <div className="flex flex-col md:flex-row gap-4">
         {userId ? (
           <>
-            <Button>Dashboard</Button>
+            <div className="flex gap-4 items-center">
+              <UserButton />
+              <Button>Dashboard</Button>
+            </div>
           </>
         ) : (
           <>
