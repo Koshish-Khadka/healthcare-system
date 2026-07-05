@@ -1,7 +1,7 @@
 import React from "react";
 import { Briefcase, BriefcaseBusiness, BriefcaseMedical } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import DashCard from "@/app/components/Dashboard/DashCard";
+import DashCard from "@/app/components/Dashboard/UI/DashCard";
 import { AppointmentChart } from "@/app/components/Dashboard/shared/charts/AppointmentChart";
 import AppointmentTable from "@/app/components/Dashboard/patient/appointment/AppointmentTable";
 

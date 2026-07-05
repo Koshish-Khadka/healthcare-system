@@ -1,3 +1,4 @@
+import { getRole } from "@/utils/roles";
 import {
   Bell,
   LayoutDashboard,
@@ -15,6 +16,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import Link from "next/link";
+import Logoutbutton from "../UI/Logoutbutton";
 
 const ACCESS_LEVELS_ALL = [
   "admin",
@@ -27,8 +29,8 @@ const ACCESS_LEVELS_ALL = [
 const SidebarIcon = ({ icon: Icon }: { icon: LucideIcon }) => {
   return <Icon className="size-6 lg:size-5" />;
 };
-const Sidebar = () => {
-  const role = "doctor";
+const Sidebar = async () => {
+  const role = await getRole();
 
   const SIDEBAR_LINKS = [
     {
@@ -195,8 +197,7 @@ const Sidebar = () => {
           ))}
         </div>
       </div>
-
-      <p>LOgout</p>
+      <Logoutbutton />
     </div>
   );
 };

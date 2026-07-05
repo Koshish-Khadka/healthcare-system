@@ -1,10 +1,26 @@
 import AppointmentTable from "@/app/components/Dashboard/patient/appointment/AppointmentTable";
 import { AppointmentChart } from "@/app/components/Dashboard/shared/charts/AppointmentChart";
-import DashCard from "@/app/components/Dashboard/DashCard";
+import DashCard from "@/app/components/Dashboard/UI/DashCard";
 import { Button } from "@/components/ui/button";
 import { Briefcase, BriefcaseBusiness, BriefcaseMedical } from "lucide-react";
+import { checkRole, getRole } from "@/utils/roles";
+import { redirect } from "next/navigation";
+import { currentUser } from "@clerk/nextjs/server";
 
-const PatientDashboard = () => {
+const PatientDashboard = async () => {
+  const isPatient = await checkRole("patient");
+  const role = await getRole();
+  const user = await currentUser();
+  const Userdata = null;
+
+  // if (!isPatient) {
+  //   redirect(`/${role}`);
+  // }
+
+  if (user && !Userdata) {
+    redirect(`/patient/registration`);
+  }
+
   const cardItems = [
     {
       id: 1,

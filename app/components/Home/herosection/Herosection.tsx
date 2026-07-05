@@ -1,10 +1,17 @@
 import { Button } from "@/components/ui/button";
+import { getRole } from "@/utils/roles";
 import { UserButton } from "@clerk/nextjs";
 import { auth } from "@clerk/nextjs/server";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 
 const Herosection = async () => {
   const { userId } = await auth();
+  const role = await getRole();
+
+  if (userId && role) {
+    redirect(`/${role}`);
+  }
 
   return (
     <div className="h-screen flex flex-col items-center justify-center text-center">
@@ -28,7 +35,9 @@ const Herosection = async () => {
           <>
             <div className="flex gap-4 items-center">
               <UserButton />
-              <Button>Dashboard</Button>
+              <Link href={`/${role}`}>
+                <Button>View Dashboard</Button>
+              </Link>
             </div>
           </>
         ) : (

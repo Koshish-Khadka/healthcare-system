@@ -1,6 +1,7 @@
 "use client";
 
-import { Bell, User } from "lucide-react";
+import { UserButton } from "@clerk/nextjs";
+import { Bell } from "lucide-react";
 
 const Dashnav = () => {
   const role = "doctor";
@@ -9,7 +10,7 @@ const Dashnav = () => {
       <h2>{role} name</h2>
       <div className="flex gap-x-4">
         <Bell />
-        <User />
+        <UserButton />
       </div>
     </div>
   );
