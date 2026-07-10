@@ -208,7 +208,7 @@ const NewPatient = ({ data, type }: Dataprops) => {
               </div>
             </div>
 
-            {/* {type !== "update" && (
+            {type !== "update" && (
               <div className="">
                 <h3 className="text-lg font-semibold mb-2">Consent</h3>
 
@@ -252,7 +252,7 @@ const NewPatient = ({ data, type }: Dataprops) => {
                   />
                 </div>
               </div>
-            )} */}
+            )}
 
             <Button
               disabled={loading}

@@ -4,7 +4,7 @@ import Dashnav from "../components/Dashboard/Sidebar/Dashnav";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="w-full min-h-screen flex bg-gray-50">
+    <div className="w-full h-screen flex bg-gray-50">
       {/* sidebar */}
       <aside className="w-[12%] md:w-[8%] lg:w-[16%]">
         <Sidebar />
