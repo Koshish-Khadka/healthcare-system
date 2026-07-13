@@ -6,18 +6,19 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Patient } from "@/lib/generated/prisma/client";
 import { useUser } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import CustomInput from "../../UI/CustomInput";
-import { useForm } from "react-hook-form";
+import { SubmitHandler, useForm } from "react-hook-form";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { GENDER, MARITAL_STATUS, RELATION } from "../../../../../lib/index";
+import { createNewPatient, updatePatient } from "@/app/actions/patient";
+import { PatientFormData } from "@/types/patient-type";
 
 interface Dataprops {
-  data?: Patient;
+  data?: PatientFormData;
   type: "create" | "update";
 }
 
@@ -27,11 +28,34 @@ const NewPatient = ({ data, type }: Dataprops) => {
   const [imgURL, setImgURL] = useState<unknown>();
   const router = useRouter();
 
-  const form = useForm<Patient>({
+  const userId = user?.id;
+
+  const userData = {
+    first_name: user?.firstName || "",
+    last_name: user?.lastName || "",
+    email: user?.emailAddresses[0].emailAddress || "",
+    phone: user?.phoneNumbers?.toString() || "",
+  };
+
+  const form = useForm<PatientFormData>({
     defaultValues: {
-      first_name: "",
-      last_name: "",
-      email: "",
+      ...userData,
+      gender: "",
+      date_of_birth: "",
+      marital_status: "",
+      address: "",
+      emergency_contact_name: "",
+      emergency_contact_number: "",
+      relation: "",
+      blood_group: "",
+      allergies: "",
+      medical_conditions: "",
+      medical_history: "",
+      insurance_provider: "",
+      insurance_number: "",
+      privacy_consent: false,
+      service_consent: false,
+      medical_consent: false,
     },
   });
 
@@ -45,6 +69,49 @@ const NewPatient = ({ data, type }: Dataprops) => {
     }
   }, [isLoaded, user, form]);
 
+  const onSubmit: SubmitHandler<PatientFormData> = async (formData) => {
+    setLoading(true);
+    const res =
+      type === "create"
+        ? await createNewPatient(formData, userId!)
+        : await updatePatient(formData, userId!);
+    if (res.success) {
+      alert("Patient registered successfully");
+      form.reset();
+      router.push("/patient");
+    } else {
+      console.log(res);
+      alert("Failed to create patient");
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    if (type === "create") {
+      userData && form.reset({ ...userData });
+    } else if (type === "update" && data) {
+      form.reset({
+        first_name: data.first_name,
+        last_name: data.last_name,
+        email: data.email,
+        phone: data.phone,
+        date_of_birth: data.date_of_birth,
+        gender: data.gender ?? "",
+        marital_status: data.marital_status ?? "",
+        address: data.address ?? "",
+        emergency_contact_name: data.emergency_contact_name ?? "",
+        emergency_contact_number: data.emergency_contact_number ?? "",
+        relation: data.relation ?? "",
+        blood_group: data.blood_group ?? "",
+        allergies: data.allergies ?? "",
+        medical_conditions: data.medical_conditions ?? "",
+        medical_history: data.medical_history ?? "",
+        insurance_provider: data.insurance_provider ?? "",
+        insurance_number: data.insurance_number ?? "",
+      });
+    }
+  }, [type, data, form, user]);
+
   return (
     <Card className="max-w-6xl w-full p-4">
       <CardHeader>
@@ -56,7 +123,7 @@ const NewPatient = ({ data, type }: Dataprops) => {
       <CardContent>
         <Form {...form}>
           <form
-            // onSubmit={form.handleSubmit(onSubmit)}
+            onSubmit={form.handleSubmit(onSubmit)}
             className="space-y-8 mt-5"
           >
             <h3 className="text-lg font-semibold">Personal Information</h3>

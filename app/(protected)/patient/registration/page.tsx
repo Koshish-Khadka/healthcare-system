@@ -1,10 +1,15 @@
+import { getPatientById } from "@/app/actions/patient";
 import NewPatient from "@/app/components/Dashboard/patient/appointment/NewPatient";
 import { auth } from "@clerk/nextjs/server";
-import React from "react";
 
 const Registration = async () => {
   const { userId } = await auth();
-  const data = null;
+
+  // get the user data from clerk
+  const response = await getPatientById(userId!);
+  const data = response.data;
+
+  console.log("Patient data", data);
   return (
     <div className="w-full h-full flex justify-center">
       <div className="max-w-5xl w-full relative pb-10 mt-10">
