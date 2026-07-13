@@ -6,15 +6,26 @@ import { Briefcase, BriefcaseBusiness, BriefcaseMedical } from "lucide-react";
 import { redirect } from "next/navigation";
 import { currentUser } from "@clerk/nextjs/server";
 import { getPatientData } from "@/app/actions/patient";
+import Link from "next/link";
 
 const PatientDashboard = async () => {
   const user = await currentUser();
   if (!user) {
     redirect("/sign-in"); // or wherever your login page is
   }
-  const Userdata = await getPatientData(user?.id);
+  const {
+    data,
+    appoinmentCounts,
+    last5Record,
+    totalAppointments,
+    availableDoctors,
+  } = await getPatientData(user?.id);
 
-  if (user && !Userdata) {
+  if (!user) return null;
+
+  console.log("User data", data);
+
+  if (user && !data) {
     redirect(`/patient/registration`);
   }
 
@@ -23,7 +34,7 @@ const PatientDashboard = async () => {
       id: 1,
       title: "Appointments",
       desc: "Total appointments",
-      number: 11,
+      number: totalAppointments ?? 0,
       className: "bg-blue-600/15",
       icon: Briefcase,
     },
@@ -31,7 +42,7 @@ const PatientDashboard = async () => {
       id: 2,
       title: "Cancelled",
       desc: "Cancelled appointments",
-      number: 12,
+      number: appoinmentCounts?.CANCELLED ?? 0,
       icon: Briefcase,
       className: "bg-rose-600/15",
     },
@@ -39,7 +50,7 @@ const PatientDashboard = async () => {
       id: 3,
       title: "Pending",
       desc: "Pening appointments",
-      number: 115,
+      number: appoinmentCounts?.PENDING ?? 0,
       className: "bg-yellow-600/15",
       icon: BriefcaseBusiness,
     },
@@ -47,13 +58,13 @@ const PatientDashboard = async () => {
       id: 4,
       title: "Completed",
       desc: "Completed appointments",
-      number: 66,
+      number: appoinmentCounts?.COMPLETED ?? 0,
       className: "bg-emerald-600/15",
       icon: BriefcaseMedical,
     },
   ];
 
-  const data = [
+  const datas = [
     {
       name: "Jan",
       appointment: 18,
@@ -91,22 +102,26 @@ const PatientDashboard = async () => {
       <div className="w-full md:w-[69%]">
         <div className="bg-white rounded-xl p-4">
           <div className="flex justify-between ">
-            <h1 className="text-xl font-bold">Hello, Koshish </h1>
-            <Button variant={"outline"}>View Profile</Button>
+            <h1 className="text-xl font-bold">Hello, {data?.first_name}</h1>
+            <div className="space-x-4">
+              <Button size={"sm"}>{new Date().getFullYear()}</Button>
+              <Button size={"sm"} variant={"outline"}>
+                <Link href={"/patient/self"}>View Profile</Link>
+              </Button>
+            </div>
           </div>
           {/* Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mt-4">
             {cardItems.map((items) => (
               <DashCard data={items} key={items.id} />
             ))}
           </div>
         </div>
         {/* charts */}
-        <div className="bg-white rounded-xl p-4 mt-4">
-          <AppointmentChart data={data} />
+        <div className="w-full bg-white rounded-xl p-4 mt-4">
+          <AppointmentChart data={datas} />
         </div>
         {/* recent appointements */}
-
         <div className="bg-white rounded-xl p-4 mt-4">
           <h1 className="text-md font-medium">Recent Appointments</h1>
           <AppointmentTable />

@@ -21,7 +21,7 @@ interface DataProps {
 }
 export const AppointmentChart = ({ data }: DataProps) => {
   return (
-    <div className="bg-white rounded-xl p-4 h-[350px]">
+    <div className="w-full bg-white rounded-xl p-4 h-[350px]">
       <div className="flex justify-between items-center">
         <h1 className="text-md font-medium">Appointments</h1>
       </div>

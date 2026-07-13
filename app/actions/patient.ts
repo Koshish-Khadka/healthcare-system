@@ -262,7 +262,7 @@ export const getPatientData = async (id: string) => {
         first_name: true,
         last_name: true,
         gender: true,
-        image: true,
+        img: true,
         email: true,
       },
     });
@@ -275,6 +275,37 @@ export const getPatientData = async (id: string) => {
         data: null,
       };
     }
+
+    // get appointsments
+    const appointements = await prisma.appointment.findMany({
+      where: { patient_id: data.id },
+      include: {
+        doctor: {
+          select: {
+            id: true,
+            name: true,
+            img: true,
+            specialization: true,
+            colorCode: true,
+          },
+        },
+      },
+      orderBy: { appointment_date: "desc" },
+    });
+    return {
+      success: true,
+      data,
+      appoinmentCounts: {
+        CANCELLED: 0,
+        PENDING: 0,
+        SCHEDULED: 0,
+        COMPLETED: 0,
+      },
+      last5Record: null,
+      totalAppointments: appointements.length,
+      availableDoctors: null,
+      status: 200,
+    };
   } catch (error) {
     console.log(error);
     return {
