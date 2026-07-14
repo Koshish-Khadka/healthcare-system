@@ -22,11 +22,13 @@ import { useState } from "react";
 import ViewAppointment from "./ViewAppointment";
 import Link from "next/link";
 
-interface Appointment {
+export interface Appointment {
   id: number;
   appointment_date: Date;
   time: string;
   status: string;
+  type?: string;
+  note?: string | null;
   doctor: {
     id: string;
     name: string;
@@ -36,6 +38,9 @@ interface Appointment {
   };
   patient: {
     first_name: string;
+    address?: string;
+    phone?: string;
+    emergency_contact_number?: string;
   };
 }
 
@@ -48,6 +53,7 @@ const AppointmentTable = ({ data }: AppointmentProps) => {
   const role = "Patient";
 
   const isDisable = role === "Patient";
+
 
   return (
     <div className="mt-6 w-full overflow-x-auto min-w-[700px]">
@@ -132,12 +138,16 @@ const AppointmentTable = ({ data }: AppointmentProps) => {
                   </div>
                 </TableCell>
               </TableRow>
+              {/* Appointment Dialog */}
+              <ViewAppointment
+                open={open}
+                setIsOpen={setIsOpen}
+                data={appointment}
+              />
             </>
           ))}
         </TableBody>
       </Table>
-      {/* Appointment Dialog */}
-      <ViewAppointment open={open} setIsOpen={setIsOpen} />
     </div>
   );
 };

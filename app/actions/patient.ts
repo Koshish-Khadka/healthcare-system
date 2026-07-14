@@ -242,6 +242,9 @@ export const getPatientData = async (id: string) => {
         patient: {
           select: {
             first_name: true,
+            address: true,
+            phone: true,
+            emergency_contact_number: true,
           },
         },
 

@@ -38,7 +38,7 @@ const Sidebar = async () => {
       links: [
         {
           name: "Dashboard",
-          href: "/",
+          href: `/${role}`,
           access: ACCESS_LEVELS_ALL,
           icon: LayoutDashboard,
         },
