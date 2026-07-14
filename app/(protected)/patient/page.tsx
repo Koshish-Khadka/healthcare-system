@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { currentUser } from "@clerk/nextjs/server";
 import { getPatientData } from "@/app/actions/patient";
 import Link from "next/link";
+import StatSummary from "@/app/components/Dashboard/shared/charts/StatSummary";
 
 const PatientDashboard = async () => {
   const user = await currentUser();
@@ -23,7 +24,7 @@ const PatientDashboard = async () => {
 
   if (!user) return null;
 
-  console.log("User data", data);
+  // console.log("User data", data);
 
   if (user && !data) {
     redirect(`/patient/registration`);
@@ -128,12 +129,10 @@ const PatientDashboard = async () => {
         </div>
       </div>
       {/* right side */}
-      <div className="w-full md:w-[30%]">
-        <div className="p-4 bg-white rounded-xl">
-          <div className="flex justify-between items-center">
-            <p>Summary</p>
-            <Button variant={"outline"}> See Detail</Button>
-          </div>
+      <div className="w-full  md:w-[30%]">
+        {/* stats summary chart  */}
+        <div className="w-full h-100 mb-8">
+          <StatSummary data={appoinmentCounts} total={totalAppointments ?? 0} />
         </div>
       </div>
     </div>

@@ -21,14 +21,13 @@ interface DataProps {
 }
 export const AppointmentChart = ({ data }: DataProps) => {
   return (
-    <div className="w-full bg-white rounded-xl p-4 h-[350px]">
+    <div className="w-full bg-white rounded-xl p-4 h-85">
       <div className="flex justify-between items-center">
         <h1 className="text-md font-medium">Appointments</h1>
       </div>
       <ResponsiveContainer width={"100%"} height="90%">
         <BarChart width={100} height={300} data={data} barSize={25}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#ddd" />
-
           <XAxis
             dataKey="name"
             axisLine={false}
