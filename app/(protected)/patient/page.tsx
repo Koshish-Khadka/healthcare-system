@@ -24,8 +24,6 @@ const PatientDashboard = async () => {
 
   if (!user) return null;
 
-  // console.log("User data", data);
-
   if (user && !data) {
     redirect(`/patient/registration`);
   }
@@ -125,7 +123,7 @@ const PatientDashboard = async () => {
         {/* recent appointements */}
         <div className="bg-white rounded-xl p-4 mt-4">
           <h1 className="text-md font-medium">Recent Appointments</h1>
-          <AppointmentTable />
+          <AppointmentTable data={last5Record ?? []} />
         </div>
       </div>
       {/* right side */}

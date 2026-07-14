@@ -10,7 +10,7 @@ export default async function Home() {
   const { userId } = await auth();
   const role = await getRole();
 
-  if (userId && role) {
+  if (userId ) {
     redirect(`/${role}`);
   }
   return (

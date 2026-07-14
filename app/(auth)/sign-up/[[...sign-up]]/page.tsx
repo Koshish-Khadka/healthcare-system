@@ -1,7 +1,7 @@
 import React from "react";
 import { SignUp } from "@clerk/nextjs";
 const Signup = () => {
-  return <SignUp />;
+  return <SignUp forceRedirectUrl="/" />;
 };
 
 export default Signup;

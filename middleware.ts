@@ -9,14 +9,18 @@ const matchers = Object.keys(routeAccess).map((route) => ({
 
 export default clerkMiddleware(async (auth, req) => {
   const { userId, sessionClaims } = await auth();
+
+  console.log("URL:", req.nextUrl.pathname);
+  console.log("User:", userId);
+  console.log("Role:", sessionClaims?.metadata?.role);
+
   const url = new URL(req.url);
 
-  const role =
-    userId && sessionClaims?.metadata?.role
-      ? sessionClaims.metadata.role
-      : userId
-        ? "patient"
-        : "sign-in";
+  // const role =
+  //   (sessionClaims?.metadata?.role as string | undefined)?.toLowerCase() ??
+  //   (userId ? "patient" : "sign-in");
+
+  const role = sessionClaims?.metadata?.role ?? "patient";
 
   const matchingRoute = matchers.find(({ matcher }) => matcher(req));
 

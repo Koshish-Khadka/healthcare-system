@@ -162,47 +162,6 @@ export const updatePatient = async (data: any, pid: string) => {
 };
 
 // get patient info by id
-// export const getPatientById = async (id: string) => {
-//   try {
-//     if (!id) {
-//       return {
-//         success: false,
-//         data: null,
-//         error: true,
-//         message: "Patient id is required",
-//         status: 400,
-//       };
-//     }
-//     const patient = await prisma.patient.findUnique({
-//       where: { id },
-//     });
-//     if (!patient) {
-//       return {
-//         success: false,
-//         message: "Patient not found",
-//         error: true,
-//         status: 404,
-//         data: null,
-//       };
-//     }
-//     return {
-//       success: true,
-//       data: patient,
-//       message: "Patient found",
-//       error: false,
-//       status: 200,
-//     };
-//   } catch (error) {
-//     console.log(error);
-//     return {
-//       success: false,
-//       data: null,
-//       error: true,
-//       message: "Failed to get patient",
-//       status: 500,
-//     };
-//   }
-// };
 
 export const getPatientById = async (id: string) => {
   try {
@@ -280,6 +239,12 @@ export const getPatientData = async (id: string) => {
     const appointements = await prisma.appointment.findMany({
       where: { patient_id: data.id },
       include: {
+        patient: {
+          select: {
+            first_name: true,
+          },
+        },
+
         doctor: {
           select: {
             id: true,
@@ -292,6 +257,9 @@ export const getPatientData = async (id: string) => {
       },
       orderBy: { appointment_date: "desc" },
     });
+
+    const last5Record = appointements.slice(0, 5);
+
     return {
       success: true,
       data,
@@ -301,7 +269,7 @@ export const getPatientData = async (id: string) => {
         SCHEDULED: 0,
         COMPLETED: 0,
       },
-      last5Record: null,
+      last5Record: last5Record ?? [],
       totalAppointments: appointements.length,
       availableDoctors: null,
       status: 200,
