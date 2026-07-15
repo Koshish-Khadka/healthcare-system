@@ -15,9 +15,10 @@ import { Appointment } from "./AppointmentTable";
 interface ViewAppointmentType {
   open: boolean;
   setIsOpen: (open: boolean) => void;
-  data: Appointment;
+  data: Appointment | null;
 }
 const ViewAppointment = ({ open, setIsOpen, data }: ViewAppointmentType) => {
+  if (!data) return null;
   return (
     <Dialog onOpenChange={setIsOpen} open={open}>
       <DialogContent className="!max-w-2xl w-full max-h-[90vh] overflow-auto flex flex-col no-scrollbar">

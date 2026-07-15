@@ -8,6 +8,7 @@ import { currentUser } from "@clerk/nextjs/server";
 import { getPatientData } from "@/app/actions/patient";
 import Link from "next/link";
 import StatSummary from "@/app/components/Dashboard/shared/charts/StatSummary";
+import AvailableDoctors from "@/app/components/Dashboard/shared/AvailableDoctors";
 
 const PatientDashboard = async () => {
   const user = await currentUser();
@@ -132,6 +133,7 @@ const PatientDashboard = async () => {
         <div className="w-full h-100 mb-8">
           <StatSummary data={appoinmentCounts} total={totalAppointments ?? 0} />
         </div>
+        <AvailableDoctors />
       </div>
     </div>
   );

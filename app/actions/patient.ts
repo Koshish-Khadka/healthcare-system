@@ -288,3 +288,57 @@ export const getPatientData = async (id: string) => {
     };
   }
 };
+
+// get the doctor that are working today
+export const getTodayWorkingDoctor = async () => {
+  try {
+    const days = [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ];
+    const today = days[new Date().getDay()];
+
+    const doctors = await prisma.doctor.findMany({
+      where: {
+        workingDays: {
+          some: {
+            day: {
+              equals: today,
+              mode: "insensitive",
+            },
+          },
+        },
+      },
+      select: {
+        id: true,
+        name: true,
+        specialization: true,
+        img: true,
+        workingDays: true,
+        colorCode: true,
+      },
+
+      take: 4,
+    });
+    return {
+      success: true,
+      data: doctors,
+      error: false,
+      status: 200,
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      success: false,
+      data: null,
+      error: true,
+      message: "Failed to get Today Working Doctor",
+      status: 500,
+    };
+  }
+};

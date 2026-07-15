@@ -18,9 +18,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useState } from "react";
+import React, { useState } from "react";
 import ViewAppointment from "./ViewAppointment";
 import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { getAppointmentStatusColor } from "../../shared/AppointmentStatusIndicator";
 
 export interface Appointment {
   id: number;
@@ -51,9 +53,10 @@ interface AppointmentProps {
 const AppointmentTable = ({ data }: AppointmentProps) => {
   const [open, setIsOpen] = useState<boolean>(false);
   const role = "Patient";
+  const [selectedAppointment, setSelectedAppointment] =
+    useState<Appointment | null>(null);
 
   const isDisable = role === "Patient";
-
 
   return (
     <div className="mt-6 w-full overflow-x-auto min-w-[700px]">
@@ -74,8 +77,8 @@ const AppointmentTable = ({ data }: AppointmentProps) => {
 
         <TableBody>
           {data.map((appointment) => (
-            <>
-              <TableRow key={appointment.id}>
+            <React.Fragment key={appointment.id}>
+              <TableRow>
                 <TableCell className="font-medium">
                   {appointment.patient.first_name}
                 </TableCell>
@@ -93,7 +96,7 @@ const AppointmentTable = ({ data }: AppointmentProps) => {
                 <TableCell className="whitespace-nowrap">
                   <Badge
                     variant="secondary"
-                    className="bg-yellow-200 text-yellow-700 hover:bg-yellow-200"
+                    className={getAppointmentStatusColor(appointment.status)}
                   >
                     {appointment.status}
                   </Badge>
@@ -104,7 +107,10 @@ const AppointmentTable = ({ data }: AppointmentProps) => {
                     <Badge
                       variant="outline"
                       className="cursor-pointer bg-blue-500 text-white hover:bg-blue-600"
-                      onClick={() => setIsOpen(true)}
+                      onClick={() => {
+                        setSelectedAppointment(appointment);
+                        setIsOpen(true);
+                      }}
                     >
                       View
                     </Badge>
@@ -138,15 +144,15 @@ const AppointmentTable = ({ data }: AppointmentProps) => {
                   </div>
                 </TableCell>
               </TableRow>
-              {/* Appointment Dialog */}
-              <ViewAppointment
-                open={open}
-                setIsOpen={setIsOpen}
-                data={appointment}
-              />
-            </>
+            </React.Fragment>
           ))}
         </TableBody>
+        {/* Appointment Dialog */}
+        <ViewAppointment
+          open={open}
+          setIsOpen={setIsOpen}
+          data={selectedAppointment}
+        />
       </Table>
     </div>
   );
