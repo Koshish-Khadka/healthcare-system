@@ -21,7 +21,6 @@ import {
 import React, { useState } from "react";
 import ViewAppointment from "./ViewAppointment";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
 import { getAppointmentStatusColor } from "../../shared/AppointmentStatusIndicator";
 
 export interface Appointment {
@@ -61,7 +60,9 @@ const AppointmentTable = ({ data }: AppointmentProps) => {
   return (
     <div className="mt-6 w-full overflow-x-auto min-w-[700px]">
       <Table className="table-auto">
-        <TableCaption>No appointments found.</TableCaption>
+        {data.length === 0 && (
+          <TableCaption>No appointments found.</TableCaption>
+        )}
         <TableHeader>
           <TableRow>
             <TableHead>INFO</TableHead>
