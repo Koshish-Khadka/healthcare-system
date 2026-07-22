@@ -46,7 +46,7 @@ export interface Appointment {
 }
 
 interface AppointmentProps {
-  data: Appointment[];
+  data: Appointment[] | null;
 }
 
 const AppointmentTable = ({ data }: AppointmentProps) => {
@@ -56,6 +56,7 @@ const AppointmentTable = ({ data }: AppointmentProps) => {
     useState<Appointment | null>(null);
 
   const isDisable = role === "Patient";
+  if (!data) return null;
 
   return (
     <div className="mt-6 w-full overflow-x-auto min-w-[700px]">

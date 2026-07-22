@@ -118,7 +118,10 @@ const PatientDashboard = async () => {
           </div>
         </div>
         {/* charts */}
-        <div className="w-full bg-white rounded-xl p-4 mt-4">
+        {/* <div className="w-full bg-white rounded-xl p-4 mt-4">
+          <AppointmentChart data={datas} />
+        </div> */}
+        <div className="w-full mt-4">
           <AppointmentChart data={datas} />
         </div>
         {/* recent appointements */}

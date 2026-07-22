@@ -2,10 +2,11 @@ import Appointment from "@/app/components/Dashboard/patient/appointment/Appointm
 import AppointmentTable from "@/app/components/Dashboard/patient/appointment/AppointmentTable";
 
 const Appointments = () => {
+  const data = null;
   return (
     <div className="bg-white rounded-md p-4 mt-4">
       <Appointment />
-      <AppointmentTable />
+      <AppointmentTable data={data} />
     </div>
   );
 };
